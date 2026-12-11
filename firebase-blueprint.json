@@ -1,0 +1,325 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile metadata for an authenticated Zemiros Press member.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "SharedBentcher": {
+      "title": "SharedBentcher",
+      "description": "Cloud-synced and optionally shareable custom Shabbat & Chagim bentcher edition.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "hebrewTitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "occasion": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "dateLabel": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "hebrewDate": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "shabbatTimesNote": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "dedicationHeading": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "dedicationText": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "monogramLetters": {
+          "type": "string",
+          "maxLength": 6
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["jerusalem-stone", "safed-ink", "sephardic-gold", "midnight-kiddush"]
+        },
+        "emblem": {
+          "type": "string",
+          "enum": [
+            "candlesticks",
+            "kiddush-cup",
+            "jerusalem-arch",
+            "pomegranate",
+            "olive-branch",
+            "monogram"
+          ]
+        },
+        "coverImageStyle": {
+          "type": "string",
+          "enum": ["archival-duotone", "warm-sepia", "original"]
+        },
+        "nusach": {
+          "type": "string",
+          "enum": ["ashkenaz", "sefard", "ari", "edot-hamizrach"]
+        },
+        "printFormat": {
+          "type": "string",
+          "enum": ["a5-single", "booklet-2up"]
+        },
+        "includeBackCoverQr": {
+          "type": "boolean"
+        },
+        "layoutMode": {
+          "type": "string",
+          "enum": ["parallel", "stacked"]
+        },
+        "fontSize": {
+          "type": "string",
+          "enum": ["compact", "standard", "large"]
+        },
+        "translationLanguage": {
+          "type": "string",
+          "enum": ["en", "ru", "he"]
+        },
+        "transliterationStyle": {
+          "type": "string",
+          "enum": ["english", "ashkenazi", "russian", "english-russian"]
+        },
+        "showHebrew": {
+          "type": "boolean"
+        },
+        "showTransliteration": {
+          "type": "boolean"
+        },
+        "showTranslation": {
+          "type": "boolean"
+        },
+        "showHistoryNotes": {
+          "type": "boolean"
+        },
+        "showKidsPrompts": {
+          "type": "boolean"
+        },
+        "includedLiturgyIds": {
+          "type": "array",
+          "description": "Up to 20 liturgy block IDs."
+        },
+        "selectedSongIds": {
+          "type": "array",
+          "description": "Up to 50 catalog song IDs."
+        },
+        "customSongs": {
+          "type": "array",
+          "description": "Up to 15 custom family song entries."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "ownerName",
+        "isPublic",
+        "name",
+        "title",
+        "hebrewTitle",
+        "occasion",
+        "dateLabel",
+        "hebrewDate",
+        "dedicationHeading",
+        "dedicationText",
+        "monogramLetters",
+        "theme",
+        "emblem",
+        "nusach",
+        "printFormat",
+        "includeBackCoverQr",
+        "layoutMode",
+        "fontSize",
+        "translationLanguage",
+        "transliterationStyle",
+        "showHebrew",
+        "showTransliteration",
+        "showTranslation",
+        "showHistoryNotes",
+        "includedLiturgyIds",
+        "selectedSongIds",
+        "customSongs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CommunityMelody": {
+      "title": "CommunityMelody",
+      "description": "Publicly playable community melody arrangement for a catalog zemirah or niggun.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "songId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "tradition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "communityOrigin": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "composerNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "tempoBpm": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 200
+        },
+        "timeSignature": {
+          "type": "string",
+          "enum": ["4/4", "3/4", "6/8", "2/4"]
+        },
+        "keySignature": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "instrumentProfile": {
+          "type": "string",
+          "enum": ["chamber-harp", "cantorial-strings", "andalusian-oud", "warm-piano"]
+        },
+        "notes": {
+          "type": "array",
+          "description": "1 to 64 playable pitch/beat note objects."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "songId",
+        "ownerId",
+        "ownerName",
+        "isPublic",
+        "title",
+        "tradition",
+        "communityOrigin",
+        "composerNote",
+        "tempoBpm",
+        "timeSignature",
+        "keySignature",
+        "instrumentProfile",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile document."
+    },
+    "/bentchers/{bentcherId}": {
+      "schema": { "$ref": "#/entities/SharedBentcher" },
+      "description": "Cloud-synced and optionally shareable custom bentcher editions."
+    },
+    "/community_melodies/{melodyId}": {
+      "schema": { "$ref": "#/entities/CommunityMelody" },
+      "description": "Publicly readable, owner-managed community melody settings for anthology songs."
+    }
+  }
+}

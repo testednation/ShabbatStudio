@@ -1,0 +1,255 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // Global Hardened Primitives
+    // =========================================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidStringList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is string);
+    }
+
+    function isValidMapList(arr, minLen, maxLen) {
+      return arr is list && arr.size() >= minLen && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is map);
+    }
+
+    // =========================================================================
+    // Entity Validation Blueprints (Anti-Update-Gap)
+    // =========================================================================
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.uid == request.auth.uid &&
+        isValidBoundedString(data.displayName, 1, 120) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBentcher(data) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'ownerName', 'isPublic',
+          'name', 'title', 'hebrewTitle', 'occasion',
+          'dateLabel', 'hebrewDate', 'dedicationHeading', 'dedicationText',
+          'monogramLetters', 'theme', 'emblem', 'nusach',
+          'printFormat', 'includeBackCoverQr', 'layoutMode', 'fontSize',
+          'translationLanguage', 'transliterationStyle',
+          'showHebrew', 'showTransliteration', 'showTranslation', 'showHistoryNotes',
+          'includedLiturgyIds', 'selectedSongIds', 'customSongs',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'ownerName', 'isPublic',
+          'name', 'title', 'hebrewTitle', 'occasion',
+          'dateLabel', 'hebrewDate', 'shabbatTimesNote',
+          'dedicationHeading', 'dedicationText',
+          'monogramLetters', 'theme', 'emblem', 'coverImageStyle', 'nusach',
+          'printFormat', 'includeBackCoverQr', 'layoutMode', 'fontSize',
+          'translationLanguage', 'transliterationStyle',
+          'showHebrew', 'showTransliteration', 'showTranslation', 'showHistoryNotes',
+          'showKidsPrompts',
+          'includedLiturgyIds', 'selectedSongIds', 'customSongs',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        isValidBoundedString(data.ownerName, 1, 120) &&
+        data.isPublic is bool &&
+        isValidBoundedString(data.name, 0, 140) &&
+        isValidBoundedString(data.title, 0, 160) &&
+        isValidBoundedString(data.hebrewTitle, 0, 160) &&
+        isValidBoundedString(data.occasion, 0, 160) &&
+        isValidBoundedString(data.dateLabel, 0, 120) &&
+        isValidBoundedString(data.hebrewDate, 0, 120) &&
+        (!('shabbatTimesNote' in data) || isValidBoundedString(data.shabbatTimesNote, 0, 120)) &&
+        isValidBoundedString(data.dedicationHeading, 0, 160) &&
+        isValidBoundedString(data.dedicationText, 0, 1200) &&
+        isValidBoundedString(data.monogramLetters, 0, 6) &&
+        data.theme in ['jerusalem-stone', 'safed-ink', 'sephardic-gold', 'midnight-kiddush'] &&
+        data.emblem in ['candlesticks', 'kiddush-cup', 'jerusalem-arch', 'pomegranate', 'olive-branch', 'monogram'] &&
+        (!('coverImageStyle' in data) || data.coverImageStyle in ['archival-duotone', 'warm-sepia', 'original']) &&
+        data.nusach in ['ashkenaz', 'sefard', 'ari', 'edot-hamizrach'] &&
+        data.printFormat in ['a5-single', 'booklet-2up'] &&
+        data.includeBackCoverQr is bool &&
+        data.layoutMode in ['parallel', 'stacked'] &&
+        data.fontSize in ['compact', 'standard', 'large'] &&
+        data.translationLanguage in ['en', 'ru', 'he'] &&
+        data.transliterationStyle in ['english', 'ashkenazi', 'russian', 'english-russian'] &&
+        data.showHebrew is bool &&
+        data.showTransliteration is bool &&
+        data.showTranslation is bool &&
+        data.showHistoryNotes is bool &&
+        (!('showKidsPrompts' in data) || data.showKidsPrompts is bool) &&
+        isValidStringList(data.includedLiturgyIds, 20) &&
+        isValidStringList(data.selectedSongIds, 50) &&
+        isValidMapList(data.customSongs, 0, 15) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCommunityMelody(data) {
+      return data.keys().hasAll([
+          'id', 'songId', 'ownerId', 'ownerName', 'isPublic',
+          'title', 'tradition', 'communityOrigin', 'composerNote',
+          'tempoBpm', 'timeSignature', 'keySignature', 'instrumentProfile',
+          'notes', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'songId', 'ownerId', 'ownerName', 'isPublic',
+          'title', 'tradition', 'communityOrigin', 'composerNote',
+          'tempoBpm', 'timeSignature', 'keySignature', 'instrumentProfile',
+          'notes', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.songId) &&
+        data.songId.size() <= 80 &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        isValidBoundedString(data.ownerName, 1, 120) &&
+        data.isPublic == true &&
+        isValidBoundedString(data.title, 1, 120) &&
+        isValidBoundedString(data.tradition, 1, 80) &&
+        isValidBoundedString(data.communityOrigin, 0, 100) &&
+        isValidBoundedString(data.composerNote, 0, 400) &&
+        data.tempoBpm is number &&
+        data.tempoBpm >= 40 &&
+        data.tempoBpm <= 200 &&
+        data.timeSignature in ['4/4', '3/4', '6/8', '2/4'] &&
+        isValidBoundedString(data.keySignature, 1, 40) &&
+        data.instrumentProfile in ['chamber-harp', 'cantorial-strings', 'andalusian-oud', 'warm-piano'] &&
+        isValidMapList(data.notes, 1, 64) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // =========================================================================
+    // Collection: /users/{userId} (Owner-Only Private Profile)
+    // =========================================================================
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        isValidUserProfile(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // Collection: /bentchers/{bentcherId} (Cloud Sync & Shareable Editions)
+    // =========================================================================
+    match /bentchers/{bentcherId} {
+      allow get: if isValidId(bentcherId) && (
+        resource == null ||
+        existing().isPublic == true ||
+        (isSignedIn() && existing().ownerId == request.auth.uid)
+      );
+
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser() &&
+        isValidId(bentcherId) &&
+        isValidBentcher(incoming()) &&
+        incoming().id == bentcherId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(bentcherId) &&
+        isValidBentcher(incoming()) &&
+        existing().ownerId == request.auth.uid &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          // Action 1: Toggle public sharing visibility
+          incoming().diff(existing()).affectedKeys().hasOnly(['isPublic', 'updatedAt']) ||
+          // Action 2: Save edited bentcher content, layout, nusach, or songs
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'ownerName', 'isPublic',
+            'name', 'title', 'hebrewTitle', 'occasion',
+            'dateLabel', 'hebrewDate', 'shabbatTimesNote',
+            'dedicationHeading', 'dedicationText',
+            'monogramLetters', 'theme', 'emblem', 'coverImageStyle', 'nusach',
+            'printFormat', 'includeBackCoverQr', 'layoutMode', 'fontSize',
+            'translationLanguage', 'transliterationStyle',
+            'showHebrew', 'showTransliteration', 'showTranslation', 'showHistoryNotes',
+            'showKidsPrompts',
+            'includedLiturgyIds', 'selectedSongIds', 'customSongs',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerifiedUser() &&
+        isValidId(bentcherId) &&
+        existing().ownerId == request.auth.uid;
+    }
+
+    // =========================================================================
+    // Collection: /community_melodies/{melodyId} (Community Melody Exchange)
+    // =========================================================================
+    match /community_melodies/{melodyId} {
+      allow get: if isValidId(melodyId) && (
+        resource == null ||
+        existing().isPublic == true ||
+        (isSignedIn() && existing().ownerId == request.auth.uid)
+      );
+
+      allow list: if resource.data.isPublic == true;
+
+      allow create: if isVerifiedUser() &&
+        isValidId(melodyId) &&
+        isValidCommunityMelody(incoming()) &&
+        incoming().id == melodyId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isVerifiedUser() &&
+        isValidId(melodyId) &&
+        existing().ownerId == request.auth.uid;
+    }
+  }
+}

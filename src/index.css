@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hebrew: "Frank Ruhl Libre", "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FBF9F5;
+    color: #1C1917;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+.font-hebrew {
+  font-family: var(--font-hebrew);
+  font-feature-settings: "kern" 1, "mark" 1, "mkmk" 1;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth touch feedback & safe-area support */
+html {
+  -webkit-tap-highlight-color: rgba(30, 58, 95, 0.08);
+}
+
+.pb-safe {
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+}
+
+/* Archival drop cap for historical essays */
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.35rem;
+  font-weight: 600;
+  line-height: 0.85;
+  float: left;
+  margin-right: 0.65rem;
+  margin-top: 0.25rem;
+  color: #1E3A5F;
+}
+
+/* Print layout for Custom Bentcher export */
+@media print {
+  @page {
+    size: A5 portrait;
+    margin: 14mm 12mm;
+  }
+
+  @page booklet-sheet {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  @page stationery-sheet {
+    size: Letter portrait;
+    margin: 10mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #1C1917 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  body[data-print-mode="stationery"] .print-only {
+    display: none !important;
+  }
+
+  body[data-print-mode="stationery"] .stationery-print-only {
+    display: block !important;
+    page: stationery-sheet;
+  }
+
+  .bentcher-print-page {
+    page-break-after: always;
+    break-after: page;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .bentcher-print-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-booklet-sheet {
+    page: booklet-sheet;
+    page-break-after: always;
+    break-after: page;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 12mm;
+    width: 100%;
+    min-height: 185mm;
+    position: relative;
+  }
+
+  .print-booklet-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-booklet-half {
+    overflow: hidden;
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  .avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

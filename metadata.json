@@ -1,0 +1,6 @@
+{
+  "name": "Zemirot Archive",
+  "description": "A curated Shabbat Zemirot anthology featuring vowelized Hebrew, transliteration, English translation, historical essays, audio recordings, and a custom bentcher studio.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
