@@ -10,6 +10,7 @@ export interface UiStrings {
   ctaPrintBentcher: string;
   heroKicker: string;
   heroTitle: string;
+  heroTagline: string;
   heroBody: string;
   heroExplore: string;
   heroBuild: string;
@@ -83,6 +84,7 @@ export const UI_STRINGS: Record<DisplayLanguage, UiStrings> = {
     ctaPrintBentcher: 'Print Bentcher',
     heroKicker: 'Shabbat Table Anthology · Ashkenazi · Sephardic · Yemenite · Chabad',
     heroTitle: 'Songs of the Seventh Day',
+    heroTagline: 'From Safed, Sana’a, and Lubavitch to Friday night at home.',
     heroBody:
       'Read vowelized Hebrew, Aramaic, and Chabad zemirot with English, Ashkenazi, Hebrew, and Russian transliterations, literary translations, word-by-word roots, playable melodies, and print-ready custom bentchers.',
     heroExplore: 'Explore the Zemirot',
@@ -157,6 +159,7 @@ export const UI_STRINGS: Record<DisplayLanguage, UiStrings> = {
     ctaPrintBentcher: 'Печать бенчера',
     heroKicker: 'Антология субботних песен · Ашкеназ · Сефард · Йемен · Хабад',
     heroTitle: 'Песни Седьмого дня',
+    heroTagline: 'Из Цфата, Саны и Любавичей — к вашему пятничному столу.',
     heroBody:
       'Читайте субботние змирот и хабадские нигуним с огласованным ивритом, русской и английской транслитерацией, разбором слов, мелодиями и создавайте печатный семейный бенчер.',
     heroExplore: 'Открыть каталог',
@@ -231,6 +234,7 @@ export const UI_STRINGS: Record<DisplayLanguage, UiStrings> = {
     ctaPrintBentcher: 'הדפסת ברכון',
     heroKicker: 'אנתולוגיית שולחן השבת · אשכנז · ספרד · תימן · חב״ד',
     heroTitle: 'זמירות ליום השביעי',
+    heroTagline: 'מצפת, צנעא וליובאוויטש — אל שולחן ליל השבת בביתכם.',
     heroBody:
       'זמירות שבת וניגוני חב״ד מנוקדים עם תעתיק בעברית, באנגלית וברוסית, תרגומים, ביאור מילים, נגן מנגינות והכנת ברכון אישי להדפסה ולשיתוף.',
     heroExplore: 'לעיון בזמירות',

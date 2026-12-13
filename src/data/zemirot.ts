@@ -22,6 +22,8 @@ import { FRIDAY_NIGHT_ZEMIROT } from './zemirotPart1';
 import { DAY_AND_LATE_ZEMIROT, TABLE_LITURGY_BLOCKS as RAW_LITURGY_BLOCKS } from './zemirotPart2';
 import { SEPHARDIC_AND_YEMENITE_ZEMIROT } from './zemirotSephardicYemenite';
 import { CHAGIM_AND_LIFECYCLE_SONGS } from './zemirotHolidays';
+import { EXPANDED_SHABBAT_AND_PIYYUT_SONGS } from './zemirotExpandedPart1';
+import { EXPANDED_CHABAD_AND_FAMILY_SONGS } from './zemirotExpandedPart2';
 
 const EXTRA_MELODIES_BY_SONG: Record<string, MelodyArrangement[]> = {
   'shalom-aleichem': [
@@ -190,7 +192,9 @@ const RAW_SONGS: ZemiraSong[] = [
   ...DAY_AND_LATE_ZEMIROT,
   ...SEPHARDIC_AND_YEMENITE_ZEMIROT,
   ...CHABAD_NIGGUNIM,
-  ...CHAGIM_AND_LIFECYCLE_SONGS
+  ...CHAGIM_AND_LIFECYCLE_SONGS,
+  ...EXPANDED_SHABBAT_AND_PIYYUT_SONGS,
+  ...EXPANDED_CHABAD_AND_FAMILY_SONGS
 ];
 
 export const ZEMIROT_CATALOG: ZemiraSong[] = RAW_SONGS.map((song) => {
@@ -473,7 +477,7 @@ export const BENTCHER_PRESETS: BentcherPreset[] = [
     category: 'simcha',
     description: 'Festive Friday night, Shabbat lunch, and Havdalah edition tailored for a B’nai Mitzvah weekend.',
     liturgyIds: ['kiddush-friday', 'motzi-blessings', 'kiddush-day', 'shir-hamaalot', 'birkat-hamazon', 'havdalah-blessings'],
-    songIds: ['shalom-aleichem', 'lecha-dodi', 'yom-zeh-leyisrael', 'dror-yikra', 'tzur-mishelo', 'eliyahu-hanavi'],
+    songIds: ['shalom-aleichem', 'lecha-dodi', 'yismach-moshe', 'yom-zeh-leyisrael', 'dror-yikra', 'tzur-mishelo', 'oseh-shalom', 'eliyahu-hanavi'],
     nusach: 'ashkenaz',
     coverOverrides: {
       title: 'B’nai Mitzvah Shabbat Bentcher',
@@ -488,9 +492,9 @@ export const BENTCHER_PRESETS: BentcherPreset[] = [
     id: 'brit-simchat-bat',
     label: 'Brit Milah & Simchat Bat Kit',
     category: 'simcha',
-    description: 'Includes special newborn HaRachaman blessings alongside uplifting welcome hymns.',
+    description: 'Includes newborn HaRachaman blessings alongside Yevarechecha & Hamalach HaGoel.',
     liturgyIds: ['motzi-blessings', 'shir-hamaalot', 'birkat-hamazon', 'brit-simchat-bat'],
-    songIds: ['shalom-aleichem', 'bar-yochai', 'dror-yikra', 'padah-beshalom', 'yedid-nefesh'],
+    songIds: ['yevarechecha', 'shalom-aleichem', 'bar-yochai', 'dror-yikra', 'hinei-mah-tov', 'yedid-nefesh'],
     nusach: 'sefard',
     coverOverrides: {
       title: 'Welcome & Blessing Edition',
@@ -522,9 +526,9 @@ export const BENTCHER_PRESETS: BentcherPreset[] = [
     id: 'pesach-seder-kit',
     label: 'Pesach Seder & Songs Kit',
     category: 'simcha',
-    description: 'Four Questions (Ma Nishtana), Dayenu, Chad Gadya, Echad Mi Yodea, and festive Birkat HaMazon.',
+    description: 'Four Questions (Ma Nishtana), Dayenu, Adir Hu, Chad Gadya, Echad Mi Yodea, and festive Birkat HaMazon.',
     liturgyIds: ['pesach-ma-nishtana', 'birkat-hamazon', 'yaaleh-veyavo'],
-    songIds: ['dayenu', 'echad-mi-yodea', 'chad-gadya', 'siman-tov-od-yishama'],
+    songIds: ['dayenu', 'adir-hu', 'echad-mi-yodea', 'chad-gadya', 'siman-tov-od-yishama'],
     nusach: 'ashkenaz',
     coverOverrides: {
       title: 'Pesach Seder Songs & Blessings',
@@ -541,7 +545,7 @@ export const BENTCHER_PRESETS: BentcherPreset[] = [
     category: 'simcha',
     description: 'Menorah candle-lighting blessings, Al HaNissim, Ma’oz Tzur, and joyful Chabad niggunim.',
     liturgyIds: ['chanukah-blessings', 'al-hanissim', 'birkat-hamazon'],
-    songIds: ['maoz-tzur', 'nyet-nyet-nikavo', 'padah-beshalom', 'siman-tov-od-yishama'],
+    songIds: ['maoz-tzur', 'nyet-nyet-nikavo', 'ufaratzta', 'siman-tov-od-yishama'],
     nusach: 'ari',
     coverOverrides: {
       title: 'Chanukah Lights & Table Melodies',
@@ -550,6 +554,23 @@ export const BENTCHER_PRESETS: BentcherPreset[] = [
       dedicationHeading: 'Chanukah Sameach',
       dedicationText:
         'May the light of the menorah brighten our home with gratitude, warmth, and song throughout the year.'
+    }
+  },
+  {
+    id: 'purim-seudah-kit',
+    label: 'Purim Seudah & Simcha Kit',
+    category: 'simcha',
+    description: 'Shoshanat Yaakov, Al HaNissim, Ufaratzta, and Rostov joy niggunim for the Purim feast.',
+    liturgyIds: ['motzi-blessings', 'birkat-hamazon', 'al-hanissim'],
+    songIds: ['shoshanat-yaakov', 'ufaratzta', 'niggun-simchah-rostov', 'hinei-mah-tov', 'siman-tov-od-yishama'],
+    nusach: 'ari',
+    coverOverrides: {
+      title: 'Purim Seudah Songs & Blessings',
+      hebrewTitle: 'שׁוֹשַׁנַּת יַעֲקֹב וּבִרְכַּת הַמָּזוֹן',
+      occasion: 'Purim Feast · Chag Purim Sameach',
+      dedicationHeading: 'Chag Purim Sameach!',
+      dedicationText:
+        'May gladness, light, friendship, and open-hearted joy fill our table on Purim and every day of the year.'
     }
   },
   {

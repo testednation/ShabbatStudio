@@ -112,6 +112,78 @@ const KIDS_PROMPTS_BY_SONG: Record<string, KidsTablePrompt> = {
       'Whenever Jewish families celebrate a wedding, Bar or Bat Mitzvah, or new baby, they burst into “Siman Tov u’Mazal Tov” to fill the room with blessing.',
     question: 'Who is someone you want to send a big “Mazal Tov” or blessing to today?',
     singPrompt: 'Clap in a circle rhythm and cheer loud on “Yehei lanu ulechol Yisrael!”'
+  },
+  'mah-yedidut': {
+    story:
+      'The poet Menachem hid his own name in the first letters of the stanzas while describing everything that makes Friday night delicious—warm bread, glowing candles, and resting together.',
+    question: 'What is your favorite smell or sound that tells you Shabbat has arrived?',
+    singPrompt: 'Everyone claps together on “Bo’i chalah nesichah — Come, royal bride!”'
+  },
+  'anim-zemirot': {
+    story:
+      'For centuries, kids have walked up to the open Ark on Shabbat morning to lead “Anim Zemirot” line by line while the whole room answers back!',
+    question: 'If you could weave a song out of anything in nature—stars, oceans, or music—what would you put in it?',
+    singPrompt: 'Pick one child to lead the first line of each verse and let the table echo the second!'
+  },
+  'adon-olam': {
+    story:
+      'Because Adon Olam has a super steady rhythm, people all over the world sing it to dozens of different tunes—even funny ones—and its last lines remind us we are safe when we go to sleep.',
+    question: 'What makes you feel brave and peaceful right before bedtime?',
+    singPrompt: 'Try singing the first verse with the classic tune and the second verse with the Moroccan melody!'
+  },
+  'yigdal': {
+    story:
+      'Six hundred years ago in Rome, a poet turned Maimonides’ Thirteen Principles of Faith into thirteen rhyming couplets so families could sing them on Friday night.',
+    question: 'What is one wonder in the universe that amazes you every time you think about it?',
+    singPrompt: 'Sing verse 1 loud and proud, then listen to the Sephardic melody for verse 2!'
+  },
+  'ufaratzta': {
+    story:
+      'In Jacob’s dream of the ladder reaching heaven, God promised his family’s kindness and light would spread west, east, north, and south—everywhere on earth!',
+    question: 'Point in all four directions—where in the world would you love to visit or send a Shabbat Shalom?',
+    singPrompt: 'Point west, east, north, and south on “Yamah vakedmah, vetzafonah vanegbah!”'
+  },
+  'niggun-simchah-rostov': {
+    story:
+      'This Chabad dance niggun has no words at all—because Chassidim teach that a happy melody speaks straight from the heart in every language!',
+    question: 'Can you make up a silly clapping pattern for the “Bim-bam” part?',
+    singPrompt: 'Start soft with finger snaps, then build to full-table clapping on Part II!'
+  },
+  'shoshanat-yaakov': {
+    story:
+      'Right after the Megillah story ends on Purim, everyone cheers and sings “Shoshanat Yaakov” to celebrate Mordechai, Queen Esther, and turning sadness into laughter.',
+    question: 'If you could design a Purim costume for anyone at the table, what would they dress up as?',
+    singPrompt: 'Cheer extra loud on “Baruch Mordechai haYehudi!”'
+  },
+  'yevarechecha': {
+    story:
+      'Every Friday night, parents place their hands gently on their children’s heads and whisper the ancient Priestly Blessing—one of the oldest blessings ever discovered in Jerusalem!',
+    question: 'What kind wish would you give your brother, sister, or parent tonight?',
+    singPrompt: 'Sing softly together like a Friday night lullaby before Kiddush.'
+  },
+  'oseh-shalom': {
+    story:
+      'We end our most important prayers—and Grace After Meals—with Oseh Shalom, asking for peace in our home and across the whole world.',
+    question: 'What is one small thing you can do tomorrow to bring peace to someone around you?',
+    singPrompt: 'Take three little steps back in your chair on “Oseh shalom” and wave hello on “Amen!”'
+  },
+  'hinei-mah-tov': {
+    story:
+      'King David needed just eight Hebrew words to describe the happiest feeling in the world: sitting together with family and friends in harmony.',
+    question: 'What is your favorite thing to do together as a family on Shabbat afternoon?',
+    singPrompt: 'Split the table in two halves and sing Hinei Mah Tov as a two-part round!'
+  },
+  'yismach-moshe': {
+    story:
+      'This joyful Shabbat morning song celebrates Moses coming down Mount Sinai carrying the two tablets with the special gift of Shabbat written right on them.',
+    question: 'If you could receive one special gift to share with the whole community, what would it be?',
+    singPrompt: 'Tap a festive march beat on the table for “Yismach Moshe bematnat chelko!”'
+  },
+  'adir-hu': {
+    story:
+      'Adir Hu goes right through the Hebrew Alef-Bet at the end of the Passover Seder, calling out a proud word for God for every single letter.',
+    question: 'Can you name a good word that starts with the first letter of your own name?',
+    singPrompt: 'Sing “Bimheirah, bimheirah, beyameinu bekarov!” faster each time!'
   }
 };
 

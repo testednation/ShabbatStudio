@@ -744,7 +744,10 @@ export default function App() {
                     <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.06] text-[#1C1917] mt-3 sm:mt-4 text-balance">
                       {t.heroTitle}
                     </h1>
-                    <p className="mt-4 sm:mt-6 text-[15px] leading-[1.75] text-[#44403C] max-w-md">
+                    <p className="font-serif italic text-xl sm:text-2xl leading-snug text-[#855B2B] mt-3 sm:mt-4 max-w-md text-balance">
+                      {t.heroTagline}
+                    </p>
+                    <p className="mt-4 sm:mt-5 text-[15px] leading-[1.75] text-[#44403C] max-w-md">
                       {t.heroBody}
                     </p>
                   </div>
